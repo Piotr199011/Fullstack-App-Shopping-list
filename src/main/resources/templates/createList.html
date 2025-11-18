@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <title>Fullstack App - Create Shopping list</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<div class="container">
+    <div class="content">
+        <h2>Create Shopping List</h2>
+        <form th:action="@{/shoppinglists/create}" th:object="${list}" method="post">
+            <label>Title:</label>
+            <input type="text" th:field="*{title}" required/>
+            <button type="submit" class="btn">Create</button>
+            <br><br>
+            <a th:href="@{/shoppinglists}" class="btn">Back to my lists</a>
+        </form>
+
+    </div>
+</div>
+
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

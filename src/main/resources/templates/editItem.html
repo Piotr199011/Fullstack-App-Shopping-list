@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <title>Fullstack App - Edit Item</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+
+<div class="container">
+    <div class="content">
+        <h2 th:text="${list.title}">Edit Item</h2>
+
+        <form th:action="@{/shoppinglists/view/{listId}/editItem/{itemId}(listId=${list.id}, itemId=${item.id})}"
+
+              th:object="${item}" method="post">
+
+            <label>Item Name:</label>
+            <input type="text" th:field="*{name}" required/>
+
+            <button type="submit" class="btn">Save</button>
+        </form>
+
+        <br><br>
+
+        <a th:href="@{/shoppinglists/view/{id}(id=${list.id})}" class="btn">Back to list</a>
+    </div>
+</div>
+
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

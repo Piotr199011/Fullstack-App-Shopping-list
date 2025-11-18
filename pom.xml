@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Definicja głównego pliku konfiguracyjnego Maven (Project Object Model - POM).
+    Określa on strukturę projektu, zależności, wtyczki oraz konfigurację budowania.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <!-- Wersja modelu POM -->
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Definicja rodzica projektu, czyli Spring Boot Starter Parent.
+         Ten parent zawiera domyślne ustawienia oraz wersje zależności, co ułatwia konfigurację projektu.
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.0.0</version>
+        <relativePath/> <!-- Ustawia, że nie ma lokalnego pliku parent, tylko korzystamy z wersji dostępnej w repozytorium Maven -->
+    </parent>
+
+    <!-- Informacje o projekcie -->
+    <groupId>com.example</groupId>           <!-- Unikalny identyfikator grupy, często odpowiadający strukturze pakietów -->
+    <artifactId>fullstackapp</artifactId>       <!-- Unikalny identyfikator artefaktu, czyli nazwa projektu -->
+    <version>0.0.1-SNAPSHOT</version>           <!-- Wersja projektu; "SNAPSHOT" oznacza wersję w trakcie rozwoju -->
+    <name>FullstackApp</name>                   <!-- Nazwa projektu, która może być używana w dokumentacji lub raportach -->
+    <description>Simple Shopping List Application</description> <!-- Krótki opis projektu -->
+
+    <!-- Definicja właściwości projektu -->
+    <properties>
+        <!-- Ustawienie wersji Javy, która będzie używana do kompilacji projektu -->
+        <java.version>20</java.version>
+    </properties>
+
+    <!-- Definicja zależności, czyli bibliotek, z których korzysta projekt -->
+    <dependencies>
+        <!-- Spring Boot Starter Web: zawiera biblioteki potrzebne do tworzenia aplikacji webowych (np. Spring MVC, Tomcat) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <!-- Spring Boot Starter Thymeleaf: umożliwia korzystanie z silnika szablonów Thymeleaf -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-thymeleaf</artifactId>
+        </dependency>
+        <!-- Spring Boot Starter Data JPA: dodaje wsparcie dla JPA oraz integrację z Hibernate -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+        <!-- Spring Boot Starter Security: zawiera komponenty potrzebne do implementacji zabezpieczeń (uwierzytelnianie, autoryzacja) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+        <!-- Spring Boot Starter Validation: dodaje wsparcie dla walidacji danych (np. używanie adnotacji @NotEmpty, @Email) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+        <!-- Thymeleaf Extras Spring Security 6: integruje Thymeleaf z Spring Security, umożliwiając używanie dodatkowych atrybutów w szablonach -->
+        <dependency>
+            <groupId>org.thymeleaf.extras</groupId>
+            <artifactId>thymeleaf-extras-springsecurity6</artifactId>
+        </dependency>
+
+        <!-- H2 in-memory DB: baza danych działająca w pamięci, idealna do testów i szybkiego rozwoju; ustawiona jako runtime -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <!-- Spring Boot Starter Test: zawiera biblioteki do testowania (JUnit, Mockito, itp.) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <!-- Konfiguracja procesu budowania projektu -->
+    <build>
+        <plugins>
+            <!-- Spring Boot Maven Plugin: ułatwia uruchamianie i pakowanie aplikacji Spring Boot -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

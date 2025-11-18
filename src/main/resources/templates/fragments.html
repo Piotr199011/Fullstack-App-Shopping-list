@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns: xmlns:layout="http://www.w3.org/1999/xhtml" layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<body>
+<div th:fragment="header">
+    <header>
+        <h1>Fullstack App</h1>
+        <nav>
+            <a th:href="@{/shoppinglist}">My lists</a>
+            <a th:href="@{/logout}">Logout</a>
+
+        </nav>
+    </header>
+</div>
+<div th:fragment="footer">
+    <footer>&copy; Fullstack App</footer>
+</div>
+</body>
+</html>
